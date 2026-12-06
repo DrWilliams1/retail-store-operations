@@ -1,0 +1,17 @@
+.local/
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.zip
+*.xlsx
+.env
+.env.*
+.DS_Store
+Thumbs.db
