@@ -1,0 +1,56 @@
+{
+  "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "audit": {
+    "eligible_product_codes": 3782,
+    "eligible_uk_sale_lines": 483803,
+    "ordered_exclusions": {
+      "cancellation_invoice": 7856,
+      "missing_or_non_product_description": 168,
+      "non_catalogue_stock_code": 1152,
+      "nonpositive_or_invalid_quantity": 1336,
+      "nonpositive_or_invalid_unit_price": 1163,
+      "not_united_kingdom": 46431
+    },
+    "row_partition_verified": true,
+    "selected_product_sale_lines": 91538,
+    "selected_products": 100,
+    "source_date_max": "2011-12-09",
+    "source_date_min": "2010-12-01",
+    "source_rows": 541909
+  },
+  "boundaries": [
+    "Product codes and names are real source-derived data; derived median prices are historical reference values, not current prices or supplier quotations.",
+    "Stores, opening stock, reorder points, users, customers, payments, and operational transactions in the application are demonstration fixtures or user-entered examples.",
+    "Historical invoice quantities are not opening stock. Source invoices are not replayed into the application's stock ledger.",
+    "No claim is made that the source retailer used this software or operated the application's demonstration branches."
+  ],
+  "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.",
+  "creator": "Daqing Chen",
+  "dataset": "Online Retail",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "doi": "https://doi.org/10.24432/C5BW33",
+  "files": {
+    "product_evidence.csv": {
+      "sha256": "eaa55073d0623fe929aa07d715106bfa43e64bf8ce69a082eb0fcb6987f5b5f7"
+    },
+    "products.csv": {
+      "sha256": "f8f95790e1d85dfd3fab5bbeabe1b19bee5c89ead6d93a731efb3f4fa1b6f37d"
+    }
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "publication_year": 2015,
+  "selection": {
+    "customer_policy": "CustomerID is never selected, aggregated, or exported. No customer data is included in public outputs.",
+    "duplicate_policy": "Source invoice-line records are retained, including apparent exact duplicates. The catalogue is a deterministic source-derived demonstration subset, not an estimate of unique demand.",
+    "eligible": "United Kingdom; invoice not beginning C; positive integral quantity; positive finite unit price; five-digit stock code with zero to two uppercase letters; nonempty normalized product description without excluded non-product terms.",
+    "excluded_description_terms": "\\b(POSTAGE|CARRIAGE|DISCOUNT|COMMISSION|CHARGES|MANUAL|AMAZON FEE)\\b",
+    "name": "Most frequent uppercase, whitespace-normalized description within eligible SKU lines; ties use ascending description.",
+    "price": "Unweighted median positive unit price across eligible SKU lines, converted to integer GBP pence using Decimal ROUND_HALF_UP.",
+    "ranking": "100 highest eligible sale-line counts by SKU; ties use ascending SKU. CSV rows are sorted by SKU."
+  },
+  "source_context": "Historical transactions from a UK non-store gift retailer; many customers were wholesalers.",
+  "source_currency": "GBP",
+  "source_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+  "workbook_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+}
