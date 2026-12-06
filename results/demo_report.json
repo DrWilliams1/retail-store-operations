@@ -1,0 +1,255 @@
+{
+  "status": "passed",
+  "scenario": "simulated_operations_with_real_historical_catalogue",
+  "created_utc": "2026-12-06T19:30:14.918945+00:00",
+  "python": "3.12.16",
+  "catalogue_products": 100,
+  "source_catalogue_sha256": "f8f95790e1d85dfd3fab5bbeabe1b19bee5c89ead6d93a731efb3f4fa1b6f37d",
+  "initial_dashboard": {
+    "1": {
+      "store_id": 1,
+      "approved_sales": 0,
+      "sales_pence": 0,
+      "return_count": 0,
+      "refunds_pence": 0,
+      "net_sales_pence": 0,
+      "units_on_hand": 3000,
+      "low_stock_count": 0,
+      "open_replenishments": 0,
+      "in_transit_units": 0
+    },
+    "2": {
+      "store_id": 2,
+      "approved_sales": 0,
+      "sales_pence": 0,
+      "return_count": 0,
+      "refunds_pence": 0,
+      "net_sales_pence": 0,
+      "units_on_hand": 2000,
+      "low_stock_count": 0,
+      "open_replenishments": 0,
+      "in_transit_units": 0
+    }
+  },
+  "final_dashboard": {
+    "1": {
+      "store_id": 1,
+      "approved_sales": 2,
+      "sales_pence": 6305,
+      "return_count": 1,
+      "refunds_pence": 390,
+      "net_sales_pence": 5915,
+      "units_on_hand": 2969,
+      "low_stock_count": 1,
+      "open_replenishments": 1,
+      "in_transit_units": 4
+    },
+    "2": {
+      "store_id": 2,
+      "approved_sales": 0,
+      "sales_pence": 0,
+      "return_count": 0,
+      "refunds_pence": 0,
+      "net_sales_pence": 0,
+      "units_on_hand": 2005,
+      "low_stock_count": 0,
+      "open_replenishments": 0,
+      "in_transit_units": 0
+    }
+  },
+  "steps": [
+    {
+      "operation": "approved_sale",
+      "outcome": "recorded",
+      "id": 1,
+      "status": "approved",
+      "total_pence": 4985,
+      "store_id": 1
+    },
+    {
+      "operation": "identical_sale_retry",
+      "outcome": "same_sale_no_second_stock_change",
+      "sale_id": 1
+    },
+    {
+      "operation": "changed_payload_same_key",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "This request key was already used for different details."
+    },
+    {
+      "operation": "declined_payment",
+      "outcome": "stock_unchanged",
+      "id": 2,
+      "status": "declined",
+      "total_pence": 585,
+      "store_id": 1
+    },
+    {
+      "operation": "oversell",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "Insufficient stock for 22077."
+    },
+    {
+      "operation": "partial_return",
+      "outcome": "original_price_refund_and_stock_restored",
+      "id": 1,
+      "sale_id": 1,
+      "status": "completed",
+      "total_pence": 390,
+      "store_id": 1
+    },
+    {
+      "operation": "return_more_than_sold",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "Return quantity exceeds the unreturned quantity from this sale."
+    },
+    {
+      "operation": "transfer_dispatch_and_receipt",
+      "outcome": "destination_changes_only_after_receipt",
+      "id": 1,
+      "status": "received",
+      "store_id": 2
+    },
+    {
+      "operation": "second_transfer_receipt",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "This transfer has already been received."
+    },
+    {
+      "operation": "transfer_left_in_transit",
+      "outcome": "destination_stock_unchanged",
+      "id": 2,
+      "status": "dispatched",
+      "source_store_id": 1,
+      "destination_store_id": 2,
+      "sku": "22728",
+      "quantity": 4
+    },
+    {
+      "operation": "replenishment_received",
+      "outcome": "stock_restored_to_target",
+      "id": 1,
+      "status": "received",
+      "store_id": 1,
+      "sku": "22077",
+      "quantity": 23
+    },
+    {
+      "operation": "second_replenishment_receipt",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "This replenishment has already been received."
+    },
+    {
+      "operation": "low_stock_request_opened",
+      "outcome": "awaiting_delivery",
+      "id": 2,
+      "status": "open",
+      "store_id": 1,
+      "sku": "84991",
+      "quantity": 26,
+      "incoming_transfer_units": 0
+    },
+    {
+      "operation": "duplicate_open_replenishment",
+      "outcome": "rejected_without_mutation",
+      "status": 409,
+      "message": "An open replenishment request already exists for this item and store."
+    },
+    {
+      "operation": "cashier_stock_adjustment",
+      "outcome": "rejected_without_mutation",
+      "status": 403,
+      "message": "Your role cannot perform this operation."
+    },
+    {
+      "operation": "cashier_other_store_sale",
+      "outcome": "rejected_without_mutation",
+      "status": 403,
+      "message": "You do not have access to that store."
+    }
+  ],
+  "selected_products": [
+    {
+      "sku": "22077",
+      "name": "6 RIBBONS RUSTIC CHARM",
+      "price_pence": 195,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 30,
+      "final_store_2": 20
+    },
+    {
+      "sku": "84991",
+      "name": "60 TEATIME FAIRY CAKE CASES",
+      "price_pence": 55,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 4,
+      "final_store_2": 20
+    },
+    {
+      "sku": "22726",
+      "name": "ALARM CLOCK BAKELIKE GREEN",
+      "price_pence": 375,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 25,
+      "final_store_2": 25
+    },
+    {
+      "sku": "22728",
+      "name": "ALARM CLOCK BAKELIKE PINK",
+      "price_pence": 375,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 26,
+      "final_store_2": 20
+    },
+    {
+      "sku": "22727",
+      "name": "ALARM CLOCK BAKELIKE RED",
+      "price_pence": 375,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 37,
+      "final_store_2": 20
+    },
+    {
+      "sku": "84946",
+      "name": "ANTIQUE SILVER T-LIGHT GLASS",
+      "price_pence": 125,
+      "on_hand": 30,
+      "reorder_level": 10,
+      "low_stock": false,
+      "suggested_quantity": 0,
+      "final_store_1": 27,
+      "final_store_2": 20
+    }
+  ],
+  "reconciliation": {
+    "status": "passed",
+    "failures": [],
+    "inventory_positions": 200,
+    "stock_movements": 210,
+    "sales": 3,
+    "returns": 1,
+    "transfers": 2,
+    "replenishments": 2
+  },
+  "scope": "Functional demonstration, not real retailer revenue, a live payment integration, performance test, or production certification."
+}
