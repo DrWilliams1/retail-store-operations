@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Retail Operations{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><script src="{{ url_for('static',filename='app.js') }}" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if g.user and store is defined %}
+<aside class="sidebar"><a class="brand" href="{{ url_for('page',section='dashboard',store_id=store_id) }}"><span class="brand-mark">R</span>Retail<br><span class="brand-sub">OPERATIONS</span></a><div class="nav-label">WORKSPACE</div><nav aria-label="Main navigation">
+{% for slug,label,number in [('dashboard','Overview','01'),('checkout','Checkout','02'),('inventory','Inventory','03'),('sales','Sales & returns','04'),('transfers','Store transfers','05'),('replenishment','Replenishment','06'),('audit','Activity log','07')] %}
+{% if (slug not in ['checkout','sales'] or g.user.role in ['cashier','manager']) and (slug not in ['transfers','replenishment'] or g.user.role in ['manager','inventory']) and (slug != 'audit' or g.user.role == 'manager') %}<a class="nav-link {% if section == slug %}active{% endif %}" href="{{ url_for('page',section=slug,store_id=store_id) }}"><span>{{ number }}</span>{{ label }}</a>{% endif %}{% endfor %}</nav>
+<div class="sidebar-bottom"><span class="dot"></span> Local demonstration<br><small>Real catalogue. Simulated operations.</small></div></aside>
+<div class="workspace"><header class="topbar"><form class="store-picker" method="get" action="{{ url_for('page',section=section) }}"><label for="store_id">STORE</label><select id="store_id" name="store_id">{% for s in stores %}<option value="{{ s.id }}" {% if s.id == store_id %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select><button class="quiet small" type="submit">Switch</button></form><div class="account"><span>{{ g.user.username }} <small>{{ g.user.role }}</small></span><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="quiet small">Sign out</button></form></div></header>
+{% endif %}
+<main id="main" class="{% if g.user and store is defined %}main{% else %}standalone{% endif %}">
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>{% if g.user and store is defined %}<footer class="footer">Retail Store Operations <span>Historical UCI product catalogue · GBP · Demonstration transactions only</span></footer></div>{% endif %}
+</body></html>
